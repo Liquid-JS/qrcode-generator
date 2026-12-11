@@ -1,0 +1,13 @@
+{
+    "projectTitle": "QR Code Generator (@liquid-js/qrcode-generator)",
+    "description": "QR codes for the browser and Node.js with no dependencies: image tags, SVG, HTML tables, canvas and terminal output, Unicode and kanji. Guides: https://qrky.to/docs/qr-generator/quickstart/",
+    "folders": ["src"],
+    "rules": [
+        "Import named exports: import { QRCode } from '@liquid-js/qrcode-generator'; QRCodeMinimal, QRUtil and the UTF-8 and Shift JIS encoders come from the same import.",
+        "new QRCode(typeNumber, errorCorrectionLevel) defaults to 0 (the smallest size that fits) and 'L'; pass 'M', 'Q' or 'H' for more error correction.",
+        "Call addData() and then make() before reading or rendering the code.",
+        "QRCode renders with createImgTag, createSvgTag, createTableTag, createASCII and renderTo2dContext; QRCodeMinimal only computes the modules, read with getModuleCount() and isDark(row, col).",
+        "For styled codes (dot shapes, colours, logos) use @liquid-js/qr-code-styling instead.",
+        "Guides and examples: https://qrky.to/docs/qr-generator/quickstart/"
+    ]
+}
