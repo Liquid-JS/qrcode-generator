@@ -4,15 +4,17 @@
 [![npm](https://img.shields.io/npm/dm/@liquid-js/qrcode-generator.svg)](https://www.npmjs.com/package/@liquid-js/qrcode-generator)
 [![scope](https://img.shields.io/npm/v/@liquid-js/qrcode-generator.svg)](https://www.npmjs.com/package/@liquid-js/qrcode-generator)
 
-JavaScript library for generating QR codes.
+JavaScript library for generating QR codes in the browser and Node.js, with no dependencies.
+For styled codes, see [QR Code Styling](https://qrky.to/docs/qr-styling/quickstart/).
 
 ## Installation
 
     npm install @liquid-js/qrcode-generator
 
-## API Documentation
+## Documentation
 
-<https://liquid-js.github.io/qrcode-generator/>
+- [QR Code Generator docs](https://qrky.to/docs/qr-generator/quickstart/): rendering, Unicode and kanji, custom drawing
+- [API reference](https://liquid-js.github.io/qrcode-generator/): every class and method
 
 ## Usage
 

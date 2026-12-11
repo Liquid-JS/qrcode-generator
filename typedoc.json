@@ -4,6 +4,10 @@
         "./src/qr-code.ts"
     ],
     "out": "docs",
+    "navigationLinks": {
+        "Guides": "https://qrky.to/docs/qr-generator/quickstart/",
+        "Generator": "https://qrky.to/generator/"
+    },
     "sort": [
         "kind",
         "instance-first",
