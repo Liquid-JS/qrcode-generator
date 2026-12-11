@@ -1,28 +1,39 @@
 // see https://github.com/conventional-changelog/conventional-changelog/blob/master/packages/conventional-changelog-angular/writer-opts.js
 
+const types = {
+    feat: 'Features',
+    fix: 'Bug Fixes',
+    perf: 'Performance Improvements',
+    revert: 'Reverts',
+    docs: 'Documentation',
+    style: 'Styles',
+    refactor: 'Code Refactoring',
+    test: 'Tests',
+    build: 'Build System',
+    ci: 'Continuous Integration'
+}
+
+// Same order as the conventionalcommits preset (other sections, then Features, then Bug Fixes),
+// but with the untitled group of breaking changes from unlisted types first, right below the notes
+const groupRank = ({ title }) => title ? ['Features', 'Bug Fixes'].indexOf(title) : -2
+
 export default {
     writerOpts: {
-        // The writer passes a read-only commit: return a patch instead of mutating it
+        commitGroupsSort: (a, b) => groupRank(a) - groupRank(b),
+        // The writer passes a read-only commit: return the changed fields, which it applies to a copy
         transform: (commit, context) => {
-            const types = {
-                feat: 'Features',
-                fix: 'Bug Fixes',
-                perf: 'Performance Improvements',
-                revert: 'Reverts',
-                docs: 'Documentation',
-                style: 'Styles',
-                refactor: 'Code Refactoring',
-                test: 'Tests',
-                build: 'Build System',
-                ci: 'Continuous Integration'
-            }
-            const type = commit.revert ? types.revert : types[commit.type]
+            const notes = commit.notes.map(note => ({ ...note, title: 'BREAKING CHANGES' }))
+
+            let type = commit.revert ? types.revert : types[commit.type]
             if (!type) {
-                return
+                if (!notes.length) {
+                    return
+                }
+                // keep breaking changes from other types (e.g. `chore!:`), without a section heading
+                type = ''
             }
 
             const issues = []
-            const notes = commit.notes.map(note => ({ ...note, title: 'BREAKING CHANGES' }))
             const scope = commit.scope === '*' ? '' : commit.scope
             const shortHash = typeof commit.hash === 'string' ? commit.hash.substring(0, 7) : commit.shortHash
 
