@@ -1,12 +1,11 @@
 // @ts-check
 import stylisticPlugin from '@stylistic/eslint-plugin'
-import typescriptEslintPlugin from '@typescript-eslint/eslint-plugin'
-import importPlugin from 'eslint-plugin-import'
+import importPlugin from 'eslint-plugin-import-x'
 import jsdocPlugin from 'eslint-plugin-jsdoc'
 import preferArrowPlugin from 'eslint-plugin-prefer-arrow-functions'
 import unusedImportsPlugin from 'eslint-plugin-unused-imports'
 import { defineConfig } from 'eslint/config'
-import { parser } from 'typescript-eslint'
+import { parser, plugin as typescriptEslintPlugin } from 'typescript-eslint'
 
 export default defineConfig(
     {
@@ -65,7 +64,6 @@ export default defineConfig(
             '@stylistic/brace-style': ['error', '1tbs'],
             '@stylistic/comma-dangle': 'error',
             '@stylistic/eol-last': 'error',
-            '@stylistic/id-blacklist': 'off',
             '@stylistic/indent': ['error', 4],
             '@stylistic/linebreak-style': 'off',
             '@stylistic/max-len': 'off',
@@ -180,6 +178,7 @@ export default defineConfig(
             '@typescript-eslint/prefer-for-of': 'error',
             '@typescript-eslint/prefer-function-type': 'error',
             '@typescript-eslint/prefer-namespace-keyword': 'error',
+            '@typescript-eslint/return-await': ['error', 'in-try-catch'],
             '@typescript-eslint/triple-slash-reference': [
                 'error',
                 {
@@ -241,7 +240,6 @@ export default defineConfig(
                     name: 'rxjs/Rx'
                 }
             ],
-            'no-return-await': 'error',
             'no-sequences': [
                 'error',
                 {
