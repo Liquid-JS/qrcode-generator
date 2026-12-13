@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.1.9](https://github.com/Liquid-JS/qrcode-generator/compare/v1.1.8...v1.1.9) (2026-12-13)
+
+### Bug Fixes
+
+* doc strings, rendering utils ([c50e485](https://github.com/Liquid-JS/qrcode-generator/commit/c50e485aedebca0c81a44d22d92964fde4219f23))
+
 ## [1.1.8](https://github.com/Liquid-JS/qrcode-generator/compare/v1.1.7...v1.1.8) (2026-12-11)
 
 ### Documentation
