@@ -24,7 +24,7 @@
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">QRCode</span></li></ul></li></ul></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCode.ts#L4">qrcode/QRCode.ts:4</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCode.ts#L4">qrcode/QRCode.ts:4</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -74,16 +74,23 @@
 <h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">QRCode</a></h4><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#constructor">constructor</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L114">qrcode/QRCodeMinimal.ts:114</a></li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L134">qrcode/QRCodeMinimal.ts:134</a></li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="stringtobytesfuncs"><code class="tsd-tag">Static</code><span>string<wbr/>To<wbr/>Bytes<wbr/>Funcs</span><a href="#stringtobytesfuncs" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-property">stringToBytesFuncs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-signature-symbol">[</span><span class="tsd-kind-index-signature">encoding</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">]:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">s</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol"> = ...</span></div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-kind-property">stringToBytesFuncs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-signature-symbol">[</span><span class="tsd-kind-index-signature">encoding</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">]:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">s</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>Encoders by name, shared by all instances. Only <code>default</code> is built in; register the ones
+<a href="../enums/Mode.html#unicode" class="tsd-kind-enum-member">Mode.unicode</a> and <a href="../enums/Mode.html#kanji" class="tsd-kind-enum-member">Mode.kanji</a> need:</p>
+<pre><code class="ts"><span class="hl-7">Object</span><span class="hl-2">.</span><span class="hl-12">assign</span><span class="hl-2">(</span><span class="hl-7">QRCode</span><span class="hl-2">.</span><span class="hl-7">stringToBytesFuncs</span><span class="hl-2">, </span><span class="hl-7">stringToBytes_UTF8</span><span class="hl-2">, </span><span class="hl-7">stringToBytes_SJIS</span><span class="hl-2">)</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Replacing <code>default</code> changes the encoding of <a href="../enums/Mode.html#byte" class="tsd-kind-enum-member">Mode.byte</a>.</p>
+</div><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#stringtobytesfuncs">stringToBytesFuncs</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L87">qrcode/QRCodeMinimal.ts:87</a></li></ul></aside></section></section></details>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L107">qrcode/QRCodeMinimal.ts:107</a></li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -93,20 +100,29 @@
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="createascii-1"><span class="tsd-kind-call-signature">createASCII</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">cellSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">margin</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><a href="#createascii-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Light modules are drawn as <code>█</code>, so the code reads correctly as light text on a dark background.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">cellSize</span>: <span class="tsd-signature-type">number</span></span></li>
-<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">margin</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">cellSize</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p><code>1</code> packs two module rows per line; larger values use full blocks, scaled up.</p>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">margin</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>In modules when <code>cellSize</code> is 1, otherwise in <code>1 / (cellSize - 1)</code> modules. Defaults to
+2 modules, half the quiet zone the QR spec asks for.</p>
+</div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCode.ts#L60">qrcode/QRCode.ts:60</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCode.ts#L67">qrcode/QRCode.ts:67</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="renderto2dcontext"><span>render<wbr/>To2d<wbr/>Context</span><a href="#renderto2dcontext" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="renderto2dcontext-1"><span class="tsd-kind-call-signature">renderTo2dContext</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">CanvasRenderingContext2D</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">cellSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#renderto2dcontext-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Draws from the context's origin, without the 4-module quiet zone scanners need around the code.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
@@ -114,21 +130,23 @@
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">cellSize</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCode.ts#L101">qrcode/QRCode.ts:101</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCode.ts#L111">qrcode/QRCode.ts:111</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="todataurl"><span>to<wbr/>Data<wbr/>URL</span><a href="#todataurl" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="todataurl-1"><span class="tsd-kind-call-signature">toDataURL</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">cellSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">margin</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><a href="#todataurl-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Returns a GIF image as a base64 <code>data:</code> URL.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><span class="tsd-kind-parameter">cellSize</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 2</span></span></li>
-<li><span><span class="tsd-kind-parameter">margin</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = ...</span></span></li></ul></div>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">cellSize</span>: <span class="tsd-signature-type">number</span></span></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">margin</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCode.ts#L112">qrcode/QRCode.ts:112</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCode.ts#L125">qrcode/QRCode.ts:125</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="createtabletag"><span>create<wbr/>Table<wbr/>Tag</span><a href="#createtabletag" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -139,23 +157,46 @@
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">cellSize</span>: <span class="tsd-signature-type">number</span></span></li>
-<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">margin</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">margin</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>Applied as a transparent CSS margin, so the page behind it must be light for it to work
+as a quiet zone.</p>
+</div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCode.ts#L134">qrcode/QRCode.ts:134</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCode.ts#L154">qrcode/QRCode.ts:154</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="createsvgtag"><span>create<wbr/>Svg<wbr/>Tag</span><a href="#createsvgtag" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
 <div class="tsd-signature tsd-anchor-link" id="createsvgtag-1"><span class="tsd-kind-call-signature">createSvgTag</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">opts</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span><br/>        <span class="tsd-kind-property">cellSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">margin</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">scalable</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">alt</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">text</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">id</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">title</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">text</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">id</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><a href="#createsvgtag-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p><code>title</code> and <code>alt</code> are linked through <code>aria-labelledby</code> by id. Give them unique ids when a page shows
+more than one code.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
-<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">opts</span>: <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">cellSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">margin</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">scalable</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">alt</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">text</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">id</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">title</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">text</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">id</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></span></li></ul></div>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">opts</span>: <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">cellSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">margin</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">scalable</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">alt</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">text</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">id</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">title</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">text</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">id</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></span>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">cellSize</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">margin</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">scalable</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>Omit <code>width</code> and <code>height</code> so the SVG fills its container.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">alt</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">text</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">id</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">}</span></h5>
+<div class="tsd-comment tsd-typography"><p>Default id: <code>qrcode-description</code>.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">Optional</code><span class="tsd-kind-property">title</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">text</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">id</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">}</span></h5>
+<div class="tsd-comment tsd-typography"><p>Default id: <code>qrcode-title</code>.</p>
+</div></li></ul></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCode.ts#L172">qrcode/QRCode.ts:172</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCode.ts#L196">qrcode/QRCode.ts:196</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="createimgtag"><span>create<wbr/>Img<wbr/>Tag</span><a href="#createimgtag" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -170,7 +211,7 @@
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">alt</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCode.ts#L231">qrcode/QRCode.ts:231</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCode.ts#L262">qrcode/QRCode.ts:262</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="gettypenumber"><span>get<wbr/>Type<wbr/>Number</span><a href="#gettypenumber" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -180,7 +221,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#gettypenumber">getTypeNumber</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L123">qrcode/QRCodeMinimal.ts:123</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L143">qrcode/QRCodeMinimal.ts:143</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="settypenumber"><span>set<wbr/>Type<wbr/>Number</span><a href="#settypenumber" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -194,7 +235,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#settypenumber">setTypeNumber</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L127">qrcode/QRCodeMinimal.ts:127</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L147">qrcode/QRCodeMinimal.ts:147</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="geterrorcorrectlevel"><span>get<wbr/>Error<wbr/>Correct<wbr/>Level</span><a href="#geterrorcorrectlevel" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -204,7 +245,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">ErrorCorrectLevel</span></h4><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#geterrorcorrectlevel">getErrorCorrectLevel</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L131">qrcode/QRCodeMinimal.ts:131</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L151">qrcode/QRCodeMinimal.ts:151</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="seterrorcorrectlevel"><span>set<wbr/>Error<wbr/>Correct<wbr/>Level</span><a href="#seterrorcorrectlevel" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -218,7 +259,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#seterrorcorrectlevel">setErrorCorrectLevel</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L135">qrcode/QRCodeMinimal.ts:135</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L155">qrcode/QRCodeMinimal.ts:155</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="cleardata"><span>clear<wbr/>Data</span><a href="#cleardata" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -228,13 +269,16 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#cleardata">clearData</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L139">qrcode/QRCodeMinimal.ts:139</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L159">qrcode/QRCodeMinimal.ts:159</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="adddata"><span>add<wbr/>Data</span><a href="#adddata" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
 <li class="tsd-is-inherited">
 <div class="tsd-signature tsd-anchor-link" id="adddata-1"><span class="tsd-kind-call-signature">addData</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">qrData</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">QRData</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">mode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">&quot;numeric&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;alphanumeric&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;byte&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;kanji&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;unicode&quot;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#adddata-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Invalid characters and capacity overflow are reported by <a href="QRCodeMinimal.html#make" class="tsd-kind-method">make</a>, not here.</p>
+<p>No ECI header is written, so scanners have to guess the text encoding.</p>
+</div>
 <div class="tsd-parameters">
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
@@ -243,7 +287,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#adddata">addData</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L143">qrcode/QRCodeMinimal.ts:143</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L168">qrcode/QRCodeMinimal.ts:168</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="isdark"><span>is<wbr/>Dark</span><a href="#isdark" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -258,7 +302,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#isdark">isDark</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L179">qrcode/QRCodeMinimal.ts:179</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L204">qrcode/QRCodeMinimal.ts:204</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="getmodulecount"><span>get<wbr/>Module<wbr/>Count</span><a href="#getmodulecount" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -268,7 +312,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#getmodulecount">getModuleCount</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L187">qrcode/QRCodeMinimal.ts:187</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L212">qrcode/QRCodeMinimal.ts:212</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="make"><span>make</span><a href="#make" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -278,7 +322,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#make">make</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L191">qrcode/QRCodeMinimal.ts:191</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L216">qrcode/QRCodeMinimal.ts:216</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="createdata"><code class="tsd-tag">Static</code><span>create<wbr/>Data</span><a href="#createdata" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -294,7 +338,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
 <p>Inherited from <a href="QRCodeMinimal.html">QRCodeMinimal</a>.<a href="QRCodeMinimal.html#createdata">createData</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L415">qrcode/QRCodeMinimal.ts:415</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L440">qrcode/QRCodeMinimal.ts:440</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

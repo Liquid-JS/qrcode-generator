@@ -11,7 +11,7 @@
 <li><a href="" aria-current="page">Mode</a></li></ul>
 <h1>Enumeration Mode</h1></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L69">qrcode/QRCodeMinimal.ts:69</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L69">qrcode/QRCodeMinimal.ts:69</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -32,29 +32,36 @@
 <h3 class="tsd-anchor-link" id="numeric"><span>numeric</span><a href="#numeric" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-enum-member">numeric</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;numeric&quot;</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L70">qrcode/QRCodeMinimal.ts:70</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L70">qrcode/QRCodeMinimal.ts:70</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="alphanumeric"><span>alphanumeric</span><a href="#alphanumeric" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-enum-member">alphanumeric</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;alphanumeric&quot;</span></div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-kind-enum-member">alphanumeric</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;alphanumeric&quot;</span></div>
+<div class="tsd-comment tsd-typography"><p>Digits, uppercase <code>A</code>–<code>Z</code>, space and <code>$%*+-./:</code>.</p>
+</div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L71">qrcode/QRCodeMinimal.ts:71</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L74">qrcode/QRCodeMinimal.ts:74</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="byte"><span>byte</span><a href="#byte" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-enum-member">byte</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;byte&quot;</span></div>
-<div class="tsd-comment tsd-typography"><p>Default</p>
+<div class="tsd-comment tsd-typography"><p>Default. Keeps the low 8 bits of each UTF-16 code unit, so characters above U+00FF are silently
+corrupted; use <a href="#unicode" class="tsd-kind-enum-member">Mode.unicode</a> for those.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L75">qrcode/QRCodeMinimal.ts:75</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L79">qrcode/QRCodeMinimal.ts:79</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="kanji"><span>kanji</span><a href="#kanji" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-enum-member">kanji</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;kanji&quot;</span></div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-kind-enum-member">kanji</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;kanji&quot;</span></div>
+<div class="tsd-comment tsd-typography"><p>Double-byte Shift JIS characters only. Requires <a href="../variables/stringToBytes_SJIS.html" class="tsd-kind-variable">stringToBytes_SJIS</a> to be registered.</p>
+</div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L76">qrcode/QRCodeMinimal.ts:76</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L83">qrcode/QRCodeMinimal.ts:83</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="unicode"><span>unicode</span><a href="#unicode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
-<div class="tsd-signature"><span class="tsd-kind-enum-member">unicode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;unicode&quot;</span></div><aside class="tsd-sources">
+<div class="tsd-signature"><span class="tsd-kind-enum-member">unicode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;unicode&quot;</span></div>
+<div class="tsd-comment tsd-typography"><p>UTF-8. Requires <a href="../variables/stringToBytes_UTF8.html" class="tsd-kind-variable">stringToBytes_UTF8</a> to be registered.</p>
+</div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/b4e045552ba1754049073788e8ceede90d2dd8bc/src/qrcode/QRCodeMinimal.ts#L77">qrcode/QRCodeMinimal.ts:77</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/Liquid-JS/qrcode-generator/blob/490eea6983e461ace872dafef390ae664f23dbc5/src/qrcode/QRCodeMinimal.ts#L87">qrcode/QRCodeMinimal.ts:87</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
