@@ -110,4 +110,56 @@ export class QRCodeTest {
         expect(qr.createASCII(1, 0)).to.equal(correctTextData2)
         expect(qr.createASCII(2)).to.equal(correctTextData3)
     }
+
+    @test('should describe the SVG with a desc element')
+    svgDesc() {
+        const svg = QRCodeTest.make().createSvgTag({ title: 'Title', alt: 'Description' })
+
+        expect(svg).to.contain('<desc id="qrcode-description">Description</desc>')
+        expect(svg).to.not.contain('<description')
+        expect(svg).to.contain('aria-labelledby="qrcode-title qrcode-description"')
+    }
+
+    @test('should not modify the SVG options')
+    svgOptions() {
+        const alt = { text: 'Description' }
+        const title = { text: '', id: 'title' }
+        QRCodeTest.make().createSvgTag({ alt, title })
+
+        expect(alt).to.deep.equal({ text: 'Description' })
+        expect(title).to.deep.equal({ text: '', id: 'title' })
+    }
+
+    @test('should draw rows along the y axis of a canvas')
+    renderToCanvas() {
+        const qr = QRCodeTest.make()
+        const cellSize = 3
+        const fills: Array<{ dark: boolean, x: number, y: number }> = []
+        const context = {
+            fillStyle: '',
+            fillRect(x: number, y: number) {
+                fills.push({ dark: this.fillStyle === 'black', x, y })
+            }
+        }
+        qr.renderTo2dContext(context as unknown as CanvasRenderingContext2D, cellSize)
+
+        expect(fills).to.have.length(qr.getModuleCount() ** 2)
+        fills.forEach(({ dark, x, y }) => expect(dark).to.equal(qr.isDark(y / cellSize, x / cellSize)))
+    }
+
+    @test('should treat a data URL cell size of 0 as the default')
+    dataUrlCellSize() {
+        const qr = QRCodeTest.make()
+
+        expect(qr.toDataURL(0)).to.equal(qr.toDataURL())
+        expect(qr.toDataURL(0, 0)).to.equal(qr.toDataURL(2, 0))
+    }
+
+    private static make() {
+        // Not symmetric along its diagonal, so a transposed rendering differs
+        const qr = new QRCode(1, 'L')
+        qr.addData('Hi!')
+        qr.make()
+        return qr
+    }
 }

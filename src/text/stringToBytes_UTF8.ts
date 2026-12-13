@@ -1,6 +1,7 @@
 /**
- * stringToBytes_UTF8
- * contributed by elhigu
+ * Enables {@link Mode.unicode}: `Object.assign(QRCode.stringToBytesFuncs, stringToBytes_UTF8)`.
+ *
+ * Contributed by elhigu.
  */
 export const stringToBytes_UTF8 = {
     UTF8: (s: string): number[] => {

@@ -57,6 +57,13 @@ export class QRCode extends QRCodeMinimal {
         return ascii.substring(0, ascii.length - 1)
     }
 
+    /**
+     * Light modules are drawn as `█`, so the code reads correctly as light text on a dark background.
+     *
+     * @param cellSize - `1` packs two module rows per line; larger values use full blocks, scaled up.
+     * @param margin - In modules when `cellSize` is 1, otherwise in `1 / (cellSize - 1)` modules. Defaults to
+     *   2 modules, half the quiet zone the QR spec asks for.
+     */
     public createASCII(cellSize?: number, margin?: number) {
         cellSize = cellSize || 1
 
@@ -98,18 +105,27 @@ export class QRCode extends QRCodeMinimal {
         return ascii.substring(0, ascii.length - 1)
     }
 
+    /**
+     * Draws from the context's origin, without the 4-module quiet zone scanners need around the code.
+     */
     public renderTo2dContext(context: CanvasRenderingContext2D, cellSize?: number) {
         cellSize = cellSize || 2
         const length = this.getModuleCount()
         for (let row = 0; row < length; row++) {
             for (let col = 0; col < length; col++) {
                 context.fillStyle = this.isDark(row, col) ? 'black' : 'white'
-                context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize)
+                context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize)
             }
         }
     }
 
-    public toDataURL(cellSize = 2, margin = cellSize * 4): string {
+    /**
+     * Returns a GIF image as a base64 `data:` URL.
+     */
+    public toDataURL(cellSize?: number, margin?: number): string {
+        cellSize = cellSize || 2
+        margin = typeof margin == 'undefined' ? cellSize * 4 : margin
+
         const mods = this.getModuleCount()
         const size = cellSize * mods + margin * 2
         const gif = new GIFImage(size, size)
@@ -131,6 +147,10 @@ export class QRCode extends QRCodeMinimal {
         return gif.toDataURL()
     }
 
+    /**
+     * @param margin - Applied as a transparent CSS margin, so the page behind it must be light for it to work
+     *   as a quiet zone.
+     */
     public createTableTag(cellSize?: number, margin?: number) {
         cellSize = cellSize || 2
         margin = typeof margin == 'undefined' ? cellSize * 4 : margin
@@ -169,11 +189,24 @@ export class QRCode extends QRCodeMinimal {
         return qrHtml
     }
 
+    /**
+     * `title` and `alt` are linked through `aria-labelledby` by id. Give them unique ids when a page shows
+     * more than one code.
+     */
     public createSvgTag(opts?: {
         cellSize?: number
         margin?: number
+        /**
+         * Omit `width` and `height` so the SVG fills its container.
+         */
         scalable?: boolean
+        /**
+         * Default id: `qrcode-description`.
+         */
         alt?: string | { text?: string | null, id?: string | null }
+        /**
+         * Default id: `qrcode-title`.
+         */
         title?: string | { text?: string | null, id?: string | null }
     }) {
         opts = opts || {}
@@ -182,14 +215,12 @@ export class QRCode extends QRCodeMinimal {
         const margin = typeof opts.margin == 'undefined' ? cellSize * 4 : opts.margin
 
         // Compose alt property surrogate
-        const alt = typeof opts.alt === 'string' ? { text: opts.alt } : opts.alt || {}
-        alt.text = alt.text || null
-        alt.id = alt.text ? alt.id || 'qrcode-description' : null
+        const altOpts = typeof opts.alt === 'string' ? { text: opts.alt } : opts.alt || {}
+        const alt = { text: altOpts.text || null, id: altOpts.text ? altOpts.id || 'qrcode-description' : null }
 
         // Compose title property surrogate
-        const title = typeof opts.title === 'string' ? { text: opts.title } : opts.title || {}
-        title.text = title.text || null
-        title.id = title.text ? title.id || 'qrcode-title' : null
+        const titleOpts = typeof opts.title === 'string' ? { text: opts.title } : opts.title || {}
+        const title = { text: titleOpts.text || null, id: titleOpts.text ? titleOpts.id || 'qrcode-title' : null }
 
         const size = this.getModuleCount() * cellSize + margin * 2
         let qrSvg = ''
@@ -207,7 +238,7 @@ export class QRCode extends QRCodeMinimal {
         qrSvg += '>'
         qrSvg += title.text ? '<title id="' + escapeXml(title.id || '') + '">' + escapeXml(title.text) + '</title>' : ''
         qrSvg += alt.text
-            ? '<description id="' + escapeXml(alt.id || '') + '">' + escapeXml(alt.text) + '</description>'
+            ? '<desc id="' + escapeXml(alt.id || '') + '">' + escapeXml(alt.text) + '</desc>'
             : ''
         qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>'
         qrSvg += '<path d="'

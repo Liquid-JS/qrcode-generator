@@ -68,12 +68,22 @@ export enum ErrorCorrectionLevel {
 
 export enum Mode {
     numeric = 'numeric',
+    /**
+     * Digits, uppercase `A`–`Z`, space and `$%*+-./:`.
+     */
     alphanumeric = 'alphanumeric',
     /**
-     * Default
+     * Default. Keeps the low 8 bits of each UTF-16 code unit, so characters above U+00FF are silently
+     * corrupted; use {@link Mode.unicode} for those.
      */
     byte = 'byte',
+    /**
+     * Double-byte Shift JIS characters only. Requires {@link stringToBytes_SJIS} to be registered.
+     */
     kanji = 'kanji',
+    /**
+     * UTF-8. Requires {@link stringToBytes_UTF8} to be registered.
+     */
     unicode = 'unicode'
 }
 
@@ -84,6 +94,16 @@ export enum Mode {
  */
 export class QRCodeMinimal {
 
+    /**
+     * Encoders by name, shared by all instances. Only `default` is built in; register the ones
+     * {@link Mode.unicode} and {@link Mode.kanji} need:
+     *
+     * ```ts
+     * Object.assign(QRCode.stringToBytesFuncs, stringToBytes_UTF8, stringToBytes_SJIS)
+     * ```
+     *
+     * Replacing `default` changes the encoding of {@link Mode.byte}.
+     */
     public static stringToBytesFuncs: {
         [encoding: string]: (s: string) => number[]
     } = {
@@ -140,6 +160,11 @@ export class QRCodeMinimal {
         this.qrDataList = []
     }
 
+    /**
+     * Invalid characters and capacity overflow are reported by {@link make}, not here.
+     *
+     * No ECI header is written, so scanners have to guess the text encoding.
+     */
     public addData(qrData: QRData | string, mode: `${Mode}` = Mode.byte): void {
         if (qrData instanceof QRData) {
             this.qrDataList.push(qrData)

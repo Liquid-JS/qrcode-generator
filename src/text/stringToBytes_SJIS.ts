@@ -1,7 +1,7 @@
 import { createStringToBytes } from './createStringToBytes.js'
 
 /**
- * stringToBytes_SJIS
+ * Enables {@link Mode.kanji}: `Object.assign(QRCode.stringToBytesFuncs, stringToBytes_SJIS)`.
  *
  * @author Kazuhiko Arase
  */
