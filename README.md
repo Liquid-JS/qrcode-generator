@@ -60,6 +60,21 @@ qr.make()
 console.log(qr.createASCII())
 ```
 
+`addData` encodes text as bytes by default. Pass `0` as the type number to pick the smallest code that fits the data, and render to a data URL with `toDataURL`:
+
+```js
+import { QRCode } from '@liquid-js/qrcode-generator'
+
+const qr = new QRCode(0, 'M')
+qr.addData('Hi!')
+qr.make()
+
+const dataUrl = qr.toDataURL()
+console.log(`<img src="${dataUrl}" />`)
+```
+
+`toDataURL` returns the code as a GIF image in a base64 `data:` URL. The default byte encoding keeps only the low 8 bits of each character, so text above U+00FF is corrupted; register `stringToBytes_UTF8` as `UTF8` and pass `'unicode'` as the mode for that text.
+
 ## License
 
 [MIT License](https://github.com/Liquid-JS/qrcode-generator/blob/master/LICENSE)
