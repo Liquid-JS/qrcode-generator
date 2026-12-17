@@ -4,6 +4,7 @@
         "./src/qr-code.ts"
     ],
     "out": "docs",
+    "hostedBaseUrl": "https://liquid-js.github.io/qrcode-generator/",
     "intentionallyNotExported": [
         "src/qrcode/ErrorCorrectLevel.ts:ErrorCorrectLevel",
         "src/qrcode/Mode.ts:Mode",
@@ -12,7 +13,7 @@
     ],
     "navigationLinks": {
         "Guides": "https://qrky.to/docs/qr-generator/quickstart/",
-        "Generator": "https://qrky.to/generator/"
+        "Generator": "https://qrky.to/generator/link/"
     },
     "sort": [
         "kind",
