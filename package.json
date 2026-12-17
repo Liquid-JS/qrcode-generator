@@ -1,7 +1,7 @@
 {
     "name": "@liquid-js/qrcode-generator",
     "version": "1.1.9",
-    "description": "QR Code Generator implementation in JavaScript.",
+    "description": "Dependency-free QR code encoder for the browser and Node.js: SVG, image, canvas, HTML table and terminal output, Unicode and kanji.",
     "type": "module",
     "main": "./lib/qr-code.js",
     "types": "./lib/qr-code.d.ts",
@@ -79,14 +79,27 @@
     "keywords": [
         "qr",
         "qrcode",
-        "generator"
+        "qr-code",
+        "qr-code-generator",
+        "qr-encoder",
+        "generator",
+        "svg",
+        "canvas",
+        "ascii",
+        "terminal",
+        "kanji",
+        "unicode",
+        "zero-dependency",
+        "browser",
+        "nodejs",
+        "typescript"
     ],
     "author": "HitkoDev <development@hitko.si>",
     "license": "MIT",
     "bugs": {
         "url": "https://github.com/Liquid-JS/qrcode-generator/issues"
     },
-    "homepage": "https://qrky.to/",
+    "homepage": "https://qrky.to/docs/qr-generator/quickstart/",
     "packageManager": "yarn@4.19.0",
     "clean-package": {
         "remove": [

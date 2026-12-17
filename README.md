@@ -4,17 +4,22 @@
 [![npm](https://img.shields.io/npm/dm/@liquid-js/qrcode-generator.svg)](https://www.npmjs.com/package/@liquid-js/qrcode-generator)
 [![scope](https://img.shields.io/npm/v/@liquid-js/qrcode-generator.svg)](https://www.npmjs.com/package/@liquid-js/qrcode-generator)
 
-JavaScript library for generating QR codes in the browser and Node.js, with no dependencies.
-For styled codes, see [QR Code Styling](https://qrky.to/docs/qr-styling/quickstart/).
+Dependency-free QR code encoder for the browser and Node.js: SVG, image, canvas, HTML table and terminal output, Unicode and kanji.
+
+**[Docs](https://qrky.to/docs/qr-generator/quickstart/)** · **[API reference](https://liquid-js.github.io/qrcode-generator/)** · **[Generator](https://qrky.to/generator/link/)**
+
+- **No dependencies**, in TypeScript, as ES modules for the browser and Node.js.
+- **Output**: an `<img>` tag, SVG, an HTML table, a 2D canvas, or text for the terminal.
+- **Data**: numeric, alphanumeric, byte and kanji modes, with encoders for UTF-8 text and Shift JIS.
+- **Your own drawing**: `QRCodeMinimal` works out the modules for you to draw any way you like.
+
+For styled codes, with dot shapes, colours, logos and borders, see [QR Code Styling](https://qrky.to/docs/qr-styling/quickstart/), or design one in the [QRky generator](https://qrky.to/generator/link/).
 
 ## Installation
 
     npm install @liquid-js/qrcode-generator
 
-## Documentation
-
-- [QR Code Generator docs](https://qrky.to/docs/qr-generator/quickstart/): rendering, Unicode and kanji, custom drawing
-- [API reference](https://liquid-js.github.io/qrcode-generator/): every class and method
+<a href="https://qrky.to/"><img src="https://raw.githubusercontent.com/Liquid-JS/qrcode-generator/master/.github/assets/banner.png" width="100%" alt="Need a styled QR code? Shapes, colours, logos, borders and image masks in the free QRky generator at qrky.to, built on this encoder" /></a>
 
 ## Usage
 
@@ -34,8 +39,8 @@ For styled codes, see [QR Code Styling](https://qrky.to/docs/qr-styling/quicksta
     <script type="module">
         import { QRCode } from 'https://unpkg.com/@liquid-js/qrcode-generator/lib/qr-code.js'
 
-        const typeNumber = 4
-        const errorCorrectionLevel = 'L'
+        const typeNumber = 0 // the smallest size that fits the data
+        const errorCorrectionLevel = 'M'
         const qr = new QRCode(typeNumber, errorCorrectionLevel)
         qr.addData('Hi!')
         qr.make()
@@ -51,8 +56,8 @@ For styled codes, see [QR Code Styling](https://qrky.to/docs/qr-styling/quicksta
 ```js
 import { QRCode } from '@liquid-js/qrcode-generator'
 
-const typeNumber = 4
-const errorCorrectionLevel = 'L'
+const typeNumber = 0 // the smallest size that fits the data
+const errorCorrectionLevel = 'M'
 const qr = new QRCode(typeNumber, errorCorrectionLevel)
 qr.addData('Hi!')
 qr.make()
