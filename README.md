@@ -8,10 +8,10 @@ Dependency-free QR code encoder for the browser and Node.js: SVG, image, canvas,
 
 **[Docs](https://qrky.to/docs/qr-generator/quickstart/)** · **[API reference](https://liquid-js.github.io/qrcode-generator/)** · **[Generator](https://qrky.to/generator/link/)**
 
-- **No dependencies**, in TypeScript, as ES modules for the browser and Node.js.
-- **Output**: an `<img>` tag, SVG, an HTML table, a 2D canvas, or text for the terminal.
-- **Data**: numeric, alphanumeric, byte and kanji modes, with encoders for UTF-8 text and Shift JIS.
-- **Your own drawing**: `QRCodeMinimal` works out the modules for you to draw any way you like.
+-   **No dependencies**, in TypeScript, as ES modules for the browser and Node.js.
+-   **Output**: an `<img>` tag, SVG, an HTML table, a 2D canvas, or text for the terminal.
+-   **Data**: numeric, alphanumeric, byte and kanji modes, with encoders for UTF-8 text and Shift JIS.
+-   **Your own drawing**: `QRCodeMinimal` works out the modules for you to draw any way you like.
 
 For styled codes, with dot shapes, colours, logos and borders, see [QR Code Styling](https://qrky.to/docs/qr-styling/quickstart/), or design one in the [QRky generator](https://qrky.to/generator/link/).
 

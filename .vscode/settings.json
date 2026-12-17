@@ -29,7 +29,7 @@
     "[html]": {
         "editor.defaultFormatter": "vscode.html-language-features"
     },
-    "[md]": {
+    "[markdown]": {
         "editor.defaultFormatter": "HitkoDev.vscode-remark-hugo"
     },
     "stylelint.validate": [
