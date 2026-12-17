@@ -66,7 +66,7 @@
         "build": "rimraf lib && tsc -p tsconfig.lib.json",
         "test": "tsc -p tsconfig.test.json --noEmit && mocha -p",
         "lint": "eslint . --fix",
-        "lint:md": "remark-hugo-lint --fix",
+        "lint:md": "remark-hugo-lint --fix ':!*CHANGELOG.md'",
         "prepublishOnly": "npm run build",
         "prepare": "husky",
         "release": "git diff --exit-code && commit-and-tag-version && git push --follow-tags origin",
